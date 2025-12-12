@@ -4,6 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Kaal-Chakra | Era Conversion Calendar</title>
+
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-WVGLXQMWCN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-WVGLXQMWCN');
+  </script>
+
   <style>
     :root{
       --bg:#f3f4f6;
@@ -22,38 +32,36 @@
     }
     header{text-align:center;margin-bottom:24px;}
     h1{font-size:2.2rem;margin:0;font-weight:700;}
-    .subtitle{color:var(--muted);font-size:1rem;margin-top:4px;}
+    .subtitle{color:var(--muted);font-size:1rem;margin-top:4px;text-align:center;}
     .container{max-width:960px;margin:auto;}
-    .card{background:var(--card);padding:20px;border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,0,0,0.08);margin-bottom:24px;}
-    table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.95rem;}
+    .card{background:var(--card);padding:20px;border-radius:var(--radius);box-shadow:0 8px 24px rgba(0,0,0,0.08);margin-bottom:24px;text-align:center;}
+    table{width:100%;border-collapse:collapse;margin-top:10px;font-size:0.95rem;text-align:center;}
     th,td{padding:12px;border-bottom:1px solid #e5e7eb;text-align:center;}
-    th{background:#eef2ff;font-weight:600;}
     input{padding:8px;width:140px;border-radius:6px;border:1px solid #cbd5e1;font-size:1rem;text-align:center;}
     .era-block{text-align:center;margin-bottom:22px;}
     .era-title{font-weight:600;margin-bottom:8px;font-size:1rem;}
     .input-wrap{display:flex;justify-content:center;align-items:center;gap:10px;}
     .input-wrap button{padding:6px 10px;border:0;background:#e2e8f0;border-radius:6px;cursor:pointer;font-size:1.1rem;}
-    .txt-btn{margin-top:6px;padding:4px 8px;font-size:0.8rem;background:transparent;border:1px dashed #94a3b8;border-radius:6px;cursor:pointer;color:#475569;}
     @media(max-width:600px){h1{font-size:1.8rem;}table{font-size:0.85rem;}input{width:110px;}}
   </style>
 </head>
+
 <body>
 <header>
   <h1>Kaal-Chakra</h1>
-  <div class="subtitle">Universal Era Conversion Calendar (Auto‑Updating)</div>
+  <div class="subtitle">Universal Era Conversion Calendar</div>
 </header>
 
 <div class="container">
   <div class="card">
-    <p class="subtitle" style="text-align:center;">Change ANY era year below — all other eras update instantly.</p>
+    <p class="subtitle">Change ANY era year below — all other eras update instantly.</p>
 
-    <table style="text-align:center;margin:auto;">
-      <thead></thead>
+    <table>
       <tbody>
-        <tr><td colspan="2">
+        <tr><td>
           <div class="era-block">
             <div class="era-title">Common Era (CE)</div>
-            <div class="input-wrap vertical">
+            <div class="input-wrap">
               <button class="minus" data-target="ce">−</button>
               <input id="ce" type="number" value="2025">
               <button class="plus" data-target="ce">+</button>
@@ -61,10 +69,10 @@
           </div>
         </td></tr>
 
-        <tr><td colspan="2">
+        <tr><td>
           <div class="era-block">
             <div class="era-title">Veer Samvat</div>
-            <div class="input-wrap vertical">
+            <div class="input-wrap">
               <button class="minus" data-target="veer">−</button>
               <input id="veer" type="number" value="2551">
               <button class="plus" data-target="veer">+</button>
@@ -72,10 +80,10 @@
           </div>
         </td></tr>
 
-        <tr><td colspan="2">
+        <tr><td>
           <div class="era-block">
             <div class="era-title">Vikram Samvat</div>
-            <div class="input-wrap vertical">
+            <div class="input-wrap">
               <button class="minus" data-target="vikram">−</button>
               <input id="vikram" type="number" value="2082">
               <button class="plus" data-target="vikram">+</button>
@@ -83,28 +91,30 @@
           </div>
         </td></tr>
 
-        <tr><td colspan="2">
+        <tr><td>
           <div class="era-block">
             <div class="era-title">Shak Samvat</div>
-            <div class="input-wrap vertical">
+            <div class="input-wrap">
               <button class="minus" data-target="shak">−</button>
               <input id="shak" type="number" value="1947">
               <button class="plus" data-target="shak">+</button>
             </div>
           </div>
         </td></tr>
+
       </tbody>
     </table>
   </div>
 </div>
 
 <script>
-  // OFFSETS based on anchor 2025
+  const anchorCE = 2025;
+
   const offsets = {
     ce: 0,
-    veer: 2025 - 2551,   // -526
-    vikram: 2025 - 2082, // -57
-    shak: 2025 - 1947    // +78
+    veer: anchorCE - 2551,
+    vikram: anchorCE - 2082,
+    shak: anchorCE - 1947
   };
 
   const fields = {
@@ -116,23 +126,18 @@
 
   function updateFrom(source){
     const val = Number(fields[source].value);
-
-    // Convert source → CE first
     const ceValue = source === 'ce' ? val : val + offsets[source];
 
-    // Update all fields
     fields.ce.value = ceValue;
     fields.veer.value = ceValue - offsets.veer;
     fields.vikram.value = ceValue - offsets.vikram;
     fields.shak.value = ceValue - offsets.shak;
   }
 
-  // Add listeners
   Object.keys(fields).forEach(key => {
     fields[key].addEventListener('input', ()=> updateFrom(key));
   });
 
-  // +/- buttons
   document.querySelectorAll('.minus').forEach(btn =>{
     btn.addEventListener('click', ()=>{
       const t = btn.dataset.target;
@@ -140,6 +145,7 @@
       updateFrom(t);
     });
   });
+
   document.querySelectorAll('.plus').forEach(btn =>{
     btn.addEventListener('click', ()=>{
       const t = btn.dataset.target;
